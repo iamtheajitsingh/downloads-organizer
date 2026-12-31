@@ -20,3 +20,13 @@ Run from PowerShell in this directory. Tests initialize the preview and check mo
 To try the interface with an existing sample folder run
 
     powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\App.ps1 -Root "C:\Samples"
+
+## Single-file Windows app
+
+Download DownloadsOrganizer.exe from [Releases](https://github.com/iamtheajitsingh/downloads-organizer/releases/latest) and double-click it. No setup or companion files are needed. The unsigned executable hosts the embedded scripts using Windows PowerShell 5.1 and .NET Framework included in standard Windows 10/11 installations. The running executable stays in place.
+
+To rebuild and run the embedded isolated tests on 64-bit Windows, use Windows PowerShell from this folder.
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build.ps1
+
+The executable also accepts --self-test and returns exit code zero on success.

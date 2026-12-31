@@ -27,7 +27,7 @@ function Get-Plan([string]$Root) {
         $name = $file.Name
         $status = 'Ready'
         try {
-            if ($category -eq 'Partial') { $status = 'Skipped - temporary download' }
+            if ($file.FullName -eq [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName) { $status = 'Skipped - running application' } elseif ($category -eq 'Partial') { $status = 'Skipped - temporary download' }
             elseif ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) { $status = 'Skipped - link or cloud placeholder' }
             elseif ($file.Attributes -band [IO.FileAttributes]::System) { $status = 'Skipped - system file' }
             else {
